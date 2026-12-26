@@ -5,6 +5,7 @@ import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_9110
 import Interface
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -30,7 +31,7 @@ struct `Docker.Engine.API Tests` {
         #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"Name":"check"}"#)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a refusal is the status and the message the daemon answered`() async {
         let docker = Docker.Engine.API(sending: { _ in
             HTTP.Router.Response(status: .notFound, content: #"{"message":"no such container"}"#.utf8.map { Byte(bitPattern: $0) })

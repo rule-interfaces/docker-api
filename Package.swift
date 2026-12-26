@@ -132,6 +132,7 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
