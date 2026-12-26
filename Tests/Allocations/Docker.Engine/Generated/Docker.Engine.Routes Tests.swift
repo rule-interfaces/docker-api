@@ -44,7 +44,7 @@
             Self.record("DockerEngineContracts.API.Images.Load.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Images.Load.Create.route) }
             Self.record("DockerEngineContracts.API.Images.Push.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Images.Push.route) }
             Self.record("DockerEngineContracts.API.Images.Tag.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Images.Tag.route) }
-            Self.record("DockerEngineContracts.API.Images.Delete.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Images.Delete.route) }
+            Self.record("DockerEngineContracts.API.Images.Delete.route", expected: 4) { Benchmark.consume(DockerEngineContracts.API.Images.Delete.route) }
             Self.record("DockerEngineContracts.API.Build.Prune.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Build.Prune.Create.route) }
             Self.record("DockerEngineContracts.API.Build.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Build.Create.route) }
             Self.record("DockerEngineContracts.API.Auth.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Auth.Create.route) }

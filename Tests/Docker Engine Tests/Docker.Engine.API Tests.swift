@@ -39,4 +39,14 @@ struct `Docker.Engine.API Tests` {
 
         await #expect(throws: Docker.Engine.Failure.refused(.notFound, reason: "no such container")) { _ = try await docker.ping.get() }
     }
+
+    @Test(.hang)
+    func `a delete of an image with an empty list of platforms is refused before it is sent`() async {
+        let docker = Docker.Engine.API(sending: { _ in
+            Issue.record("the daemon was asked")
+            return HTTP.Router.Response(status: .ok, content: [])
+        })
+
+        await #expect(throws: Docker.Engine.Failure.unreadable) { _ = try await docker.images.delete(name: "check", .init(platforms: [])) }
+    }
 }

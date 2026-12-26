@@ -133,7 +133,7 @@ extension Docker.Engine.TaskSpec.ContainerSpec.Privileges {
 
 extension Docker.Engine.TaskSpec.ContainerSpec.Privileges {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SELinuxContext: Hashable, Sendable, JSON.Coded {
+    public struct SelinuxContext: Hashable, Sendable, JSON.Coded {
         @Named("Disable")
         public var disable: Bool?
         @Named("User")
@@ -253,7 +253,7 @@ extension Docker.Engine.TaskSpec.ContainerSpec {
         @Named("CredentialSpec")
         public var credentialSpec: Docker.Engine.TaskSpec.ContainerSpec.Privileges.CredentialSpec?
         @Named("SELinuxContext")
-        public var selinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SELinuxContext?
+        public var selinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SelinuxContext?
         @Named("Seccomp")
         public var seccomp: Docker.Engine.TaskSpec.ContainerSpec.Privileges.Seccomp?
         @Named("AppArmor")
@@ -263,7 +263,7 @@ extension Docker.Engine.TaskSpec.ContainerSpec {
 
         public init(
             credentialSpec: Docker.Engine.TaskSpec.ContainerSpec.Privileges.CredentialSpec? = nil,
-            selinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SELinuxContext? = nil,
+            selinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SelinuxContext? = nil,
             seccomp: Docker.Engine.TaskSpec.ContainerSpec.Privileges.Seccomp? = nil,
             appArmor: Docker.Engine.TaskSpec.ContainerSpec.Privileges.AppArmor? = nil,
             noNewPrivileges: Bool? = nil
