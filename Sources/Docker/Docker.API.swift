@@ -1,4 +1,5 @@
 public import Cardinal
+public import Environment
 public import IETF_RFC_3986
 public import Interface
 public import OCI_Distribution
@@ -22,7 +23,9 @@ extension Docker {
                 _ program: Swift.String,
                 _ arguments: [Swift.String],
                 in image: OCI.Distribution.Reference,
-                platform: OCI.Image.Platform
+                platform: OCI.Image.Platform,
+                environment: [Environment.Name: Swift.String],
+                reaching reach: Docker.Reach
             ) throws(Docker.Failure) -> Swift.String
 
             func address(of container: Swift.String, port: IETF.RFC.`3986`.URI.Port) -> IETF.RFC.`3986`.URI.Authority?
@@ -77,10 +80,9 @@ extension Docker.API {
                 try done(["exec", input.container] + input.arguments, nil).output
             },
             run: { input throws(Docker.Failure) in
-                try done(
-                    ["run", "--rm", "--network", "none", "--platform", "\(input.platform)", "--entrypoint", input.program, "\(input.image)"] + input.arguments,
-                    nil
-                ).output
+                var arguments = ["run", "--rm"] + input.reach.arguments + ["--platform", "\(input.platform)"]
+                for (name, value) in input.environment.sorted(by: { $0.key < $1.key }) { arguments += ["--env", "\(name)=\(value)"] }
+                return try done(arguments + ["--entrypoint", input.program, "\(input.image)"] + input.arguments, nil).output
             },
             address: { input in
                 let published = program.run(["docker", "port", input.container, "\(input.port.value)/tcp"])

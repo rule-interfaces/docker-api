@@ -34,7 +34,14 @@
                 },
                 run: { input throws(Release.Server.Cause) in
                     do throws(Docker.Failure) {
-                        return try docker.run(input.program.underlying, input.arguments, in: input.image, platform: input.platform)
+                        return try docker.run(
+                            input.program.underlying,
+                            input.arguments,
+                            in: input.image,
+                            platform: input.platform,
+                            environment: input.environment,
+                            reaching: input.reach == .machine ? .machine : .nothing
+                        )
                     } catch {
                         throw Release.Server.Cause(error.description)
                     }

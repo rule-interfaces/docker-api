@@ -37,7 +37,7 @@
             try engine.network(name)
             try engine.start(.init(name: name, image: image, network: name))
             #expect(try engine.execute(["pg_isready"], in: name) == "true")
-            #expect(try engine.run("product", ["terms"], in: image, platform: .init("linux/amd64")) == "true")
+            #expect(try engine.run("product", ["terms"], in: image, platform: .init("linux/amd64"), environment: [:], reaching: .nothing) == "true")
             #expect(calls.engine(saying: "127.0.0.1:49153").address(of: name, port: 5432)?.port == 49153)
             #expect(engine.state(of: name) == .running)
             #expect(engine.log(of: name, lines: 5) == "true")
@@ -48,6 +48,18 @@
         }
 
         @Test
+        func `a program that reaches the machine is given its name, and its environment in order`() throws {
+            let calls = Calls()
+            let environment: [Environment.Name: Swift.String] = [try .init("B"): "2", try .init("A"): "1"]
+            _ = try calls.engine().run("product", ["--migrate"], in: .init("image:new"), platform: .init("linux/amd64"), environment: environment, reaching: .machine)
+            #expect(
+                calls.lines == [
+                    "docker run --rm --add-host host.docker.internal:host-gateway --platform linux/amd64 --env A=1 --env B=2 --entrypoint product image:new --migrate"
+                ]
+            )
+        }
+
+        @Test
         func `a refused command is the release's cause`() throws {
             let engine = Calls().engine(1)
             let name = try Release.Server.Engine.Name("database")
@@ -55,7 +67,7 @@
             #expect(throws: Release.Server.Cause("exit status 1")) { try engine.network(name) }
             #expect(throws: Release.Server.Cause("exit status 1")) { try engine.start(.init(name: name, image: image, network: name)) }
             #expect(throws: Release.Server.Cause("exit status 1")) { try engine.execute(["pg_isready"], in: name) }
-            #expect(throws: Release.Server.Cause("exit status 1")) { try engine.run("product", [], in: image, platform: .init("linux/amd64")) }
+            #expect(throws: Release.Server.Cause("exit status 1")) { try engine.run("product", [], in: image, platform: .init("linux/amd64"), environment: [:], reaching: .nothing) }
             #expect(engine.state(of: name) == .stopped)
         }
     }

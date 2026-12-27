@@ -50,7 +50,7 @@ struct `Docker Tests` {
     @Test
     func `an image prints in a container of its own, by its program alone, without a network`() throws {
         let calls = Calls()
-        let text = try calls.docker(saying: "# Terms\n").run("product", ["legal", "terms.md"], in: try Self.image(), platform: try .init("linux/amd64"))
+        let text = try calls.docker(saying: "# Terms\n").run("product", ["legal", "terms.md"], in: try Self.image(), platform: try .init("linux/amd64"), environment: [:], reaching: .nothing)
         #expect(text == "# Terms\n")
         #expect(calls.lines == ["docker run --rm --network none --platform linux/amd64 --entrypoint product ghcr.io/owner/product:new legal terms.md"])
     }

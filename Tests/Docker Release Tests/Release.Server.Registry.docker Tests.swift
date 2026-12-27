@@ -44,7 +44,8 @@
                     checksum: try #require(NIST.FIPS.`180`.Digest(hex: Swift.String(repeating: "00", count: 32))),
                     triple: try LLVM.Triple("x86_64-swift-linux-musl")
                 ),
-                platform: try .init("linux/amd64")
+                platform: try .init("linux/amd64"),
+                database: nil
             )
         }
 
