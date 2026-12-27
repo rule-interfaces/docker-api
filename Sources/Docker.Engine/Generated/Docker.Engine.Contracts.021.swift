@@ -61,7 +61,7 @@ extension DockerEngineContracts.API.Images.Delete: HTTP.Operation {
         .delete
         "v1.56/images"
         \.name
-        HTTP.Query.form(DockerEngineContracts.API.Images.Request.DeleteQuery.self).atLeast(1, "platforms") { $0.platforms?.count }
+        HTTP.Query.form(DockerEngineContracts.API.Images.Request.DeleteQuery.self).minimum(1, "platforms") { $0.platforms?.count }
     }
 }
 
