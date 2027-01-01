@@ -49,4 +49,36 @@ struct `Docker.Engine.API Tests` {
 
         await #expect(throws: Docker.Engine.Failure.unreadable) { _ = try await docker.images.delete(name: "check", .init(platforms: [])) }
     }
+
+    @Test(.hang)
+    func `a daemon that cannot be sent to is unreachable`() async {
+        let docker = Docker.Engine.API(sending: { _ in throw CancellationError() })
+
+        await #expect(throws: Docker.Engine.Failure.unreachable) { _ = try await docker.ping.get() }
+    }
+
+    @Test
+    func `a refusal is answered as its status and its message as JSON`() throws {
+        var response = HTTP.Router.Response(status: .ok, content: [])
+        try Docker.Engine.Failure.refusal.serialize(.refused(.notFound, reason: "no such container"), into: &response)
+
+        #expect(response.status == .notFound)
+        #expect(Swift::String(decoding: (response.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"message":"no such container"}"#)
+    }
+
+    @Test
+    func `a refusal without a reason is answered with no content`() throws {
+        var response = HTTP.Router.Response(status: .ok, content: [])
+        try Docker.Engine.Failure.refusal.serialize(.refused(.conflict, reason: nil), into: &response)
+
+        #expect(response.status == .conflict)
+        #expect(response.content == nil)
+    }
+
+    @Test
+    func `a failure that is no refusal is not answered`() {
+        var response = HTTP.Router.Response(status: .ok, content: [])
+
+        #expect(throws: HTTP.Router.Error.unprintable) { try Docker.Engine.Failure.refusal.serialize(.unreachable, into: &response) }
+    }
 }
