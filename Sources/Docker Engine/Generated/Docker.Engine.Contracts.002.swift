@@ -108,6 +108,7 @@ extension DockerEngineContracts.API.Containers.Create.Request {
         @Named("NetworkingConfig")
         public var networkingConfig: Docker.Engine.NetworkingConfig?
 
+        @inline(never)
         public init(
             hostname: String? = nil,
             domainname: String? = nil,

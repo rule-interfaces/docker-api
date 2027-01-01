@@ -13,7 +13,7 @@ extension Docker.Engine {
         public var read: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var cpuStats: Docker.Engine.ContainerCPUStats?
         public var memoryStats: Docker.Engine.ContainerMemoryStats?
-        public var networks: [String: Docker.Engine.ContainerNetworkStats]?
+        public var networks: [String: Docker.Engine.ContainerNetworkStats?]?
         public var pidsStats: Docker.Engine.ContainerPidsStats?
         public var blkioStats: Docker.Engine.ContainerBlkioStats?
         public var numProcs: UInt32?
@@ -28,7 +28,7 @@ extension Docker.Engine {
             read: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             cpuStats: Docker.Engine.ContainerCPUStats? = nil,
             memoryStats: Docker.Engine.ContainerMemoryStats? = nil,
-            networks: [String: Docker.Engine.ContainerNetworkStats]? = nil,
+            networks: [String: Docker.Engine.ContainerNetworkStats?]? = nil,
             pidsStats: Docker.Engine.ContainerPidsStats? = nil,
             blkioStats: Docker.Engine.ContainerBlkioStats? = nil,
             numProcs: UInt32? = nil,

@@ -115,7 +115,7 @@ extension DockerEngineContracts.API.Containers.Archive {
 }
 
 extension DockerEngineContracts.API.Containers.Archive.Reply {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var xDockerContainerPathStat: String?
 
         public init(xDockerContainerPathStat: String? = nil) {

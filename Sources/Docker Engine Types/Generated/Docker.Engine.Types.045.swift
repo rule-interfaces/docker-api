@@ -26,6 +26,7 @@ extension Docker.Engine {
         @Named("LogDriver")
         public var logDriver: Docker.Engine.TaskSpec.LogDriver?
 
+        @inline(never)
         public init(
             pluginSpec: Docker.Engine.TaskSpec.PluginSpec? = nil,
             containerSpec: Docker.Engine.TaskSpec.ContainerSpec? = nil,

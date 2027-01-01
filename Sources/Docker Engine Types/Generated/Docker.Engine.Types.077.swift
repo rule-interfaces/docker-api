@@ -8,11 +8,11 @@ extension Docker.Engine {
         @Named("InsecureRegistryCIDRs")
         public var insecureRegistryCidrs: [String]?
         @Named("IndexConfigs")
-        public var indexConfigs: [String: Docker.Engine.IndexInfo]?
+        public var indexConfigs: [String: Docker.Engine.IndexInfo?]?
         @Named("Mirrors")
         public var mirrors: [String]?
 
-        public init(insecureRegistryCidrs: [String]? = nil, indexConfigs: [String: Docker.Engine.IndexInfo]? = nil, mirrors: [String]? = nil) {
+        public init(insecureRegistryCidrs: [String]? = nil, indexConfigs: [String: Docker.Engine.IndexInfo?]? = nil, mirrors: [String]? = nil) {
             self.insecureRegistryCidrs = insecureRegistryCidrs
             self.indexConfigs = indexConfigs
             self.mirrors = mirrors

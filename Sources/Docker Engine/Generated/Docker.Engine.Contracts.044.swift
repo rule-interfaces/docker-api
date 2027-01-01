@@ -172,7 +172,7 @@ extension DockerEngineContracts.API.Plugins.Request {
 }
 
 extension DockerEngineContracts.API.Plugins.Request {
-    public struct UpgradeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpgradeHeaders: Hashable, HTTP.Header.Record {
         public var xRegistryAuth: String?
 
         public init(xRegistryAuth: String? = nil) {

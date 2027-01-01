@@ -22,6 +22,7 @@ extension Docker.Engine {
         @Named("EndpointSpec")
         public var endpointSpec: Docker.Engine.EndpointSpec?
 
+        @inline(never)
         public init(
             name: String? = nil,
             labels: [String: String]? = nil,

@@ -83,7 +83,7 @@ extension DockerEngineContracts.API.Images.Request {
 }
 
 extension DockerEngineContracts.API.Images.Request {
-    public struct PushHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PushHeaders: Hashable, HTTP.Header.Record {
         public var xRegistryAuth: String
 
         public init(xRegistryAuth: String) {

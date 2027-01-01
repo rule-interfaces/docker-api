@@ -6,7 +6,7 @@ extension Docker.Engine {
     public struct ContainerMemoryStats: Hashable, Sendable, JSON.Coded {
         public var usage: UInt64?
         public var maxUsage: UInt64?
-        public var stats: [String: UInt64]?
+        public var stats: [String: UInt64?]?
         public var failcnt: UInt64?
         public var limit: UInt64?
         public var commitbytes: UInt64?
@@ -16,7 +16,7 @@ extension Docker.Engine {
         public init(
             usage: UInt64? = nil,
             maxUsage: UInt64? = nil,
-            stats: [String: UInt64]? = nil,
+            stats: [String: UInt64?]? = nil,
             failcnt: UInt64? = nil,
             limit: UInt64? = nil,
             commitbytes: UInt64? = nil,

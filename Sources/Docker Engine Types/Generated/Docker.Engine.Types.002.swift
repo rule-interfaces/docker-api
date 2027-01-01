@@ -63,6 +63,7 @@ extension Docker.Engine {
         @Named("NetworkSettings")
         public var networkSettings: Docker.Engine.NetworkSettings?
 
+        @inline(never)
         public init(
             id: String? = nil,
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

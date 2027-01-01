@@ -12,8 +12,12 @@ extension Docker.Engine.Path.Images {
 }
 
 extension Docker.Engine.Path.Images.Item {
-    public func push(_ query: DockerEngineContracts.API.Images.Request.PushQuery, _ headers: DockerEngineContracts.API.Images.Request.PushHeaders) async throws(Docker.Engine.Failure) {
-        try await self.contract.images.push(name: self.name, query, headers)
+    public func push(xRegistryAuth: String, tag: String? = nil, platform: String? = nil) async throws(Docker.Engine.Failure) {
+        try await self.contract.images.push(
+            name: self.name,
+            DockerEngineContracts.API.Images.Request.PushQuery(tag: tag, platform: platform),
+            DockerEngineContracts.API.Images.Request.PushHeaders(xRegistryAuth: xRegistryAuth)
+        )
     }
 
     public func tag(repo: String? = nil, tag: String? = nil) async throws(Docker.Engine.Failure) {

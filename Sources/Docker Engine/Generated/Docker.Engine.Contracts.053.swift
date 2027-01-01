@@ -41,7 +41,7 @@ extension DockerEngineContracts.API.Services.Create {
 }
 
 extension DockerEngineContracts.API.Services.Create.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xRegistryAuth: String?
 
         public init(xRegistryAuth: String? = nil) {
@@ -70,6 +70,7 @@ extension DockerEngineContracts.API.Services.Create.Request {
         @Named("EndpointSpec")
         public var endpointSpec: Docker.Engine.EndpointSpec?
 
+        @inline(never)
         public init(
             name: String? = nil,
             labels: [String: String]? = nil,

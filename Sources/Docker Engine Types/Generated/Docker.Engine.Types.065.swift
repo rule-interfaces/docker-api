@@ -10,7 +10,7 @@ extension Docker.Engine {
         @Named("Source")
         public var source: String?
         @Named("Type")
-        public var type: String?
+        public var type: Docker.Engine.Mount.TypeValue?
         @Named("ReadOnly")
         public var readOnly: Bool?
         @Named("Consistency")
@@ -27,7 +27,7 @@ extension Docker.Engine {
         public init(
             target: String? = nil,
             source: String? = nil,
-            type: String? = nil,
+            type: Docker.Engine.Mount.TypeValue? = nil,
             readOnly: Bool? = nil,
             consistency: String? = nil,
             bindOptions: Docker.Engine.Mount.BindOptions? = nil,
@@ -44,6 +44,35 @@ extension Docker.Engine {
             self.volumeOptions = volumeOptions
             self.imageOptions = imageOptions
             self.tmpfsOptions = tmpfsOptions
+        }
+    }
+}
+
+extension Docker.Engine.Mount.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "bind": .bind
+            case "cluster": .cluster
+            case "image": .image
+            case "npipe": .npipe
+            case "tmpfs": .tmpfs
+            case "volume": .volume
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .bind: "bind"
+        case .cluster: "cluster"
+        case .image: "image"
+        case .npipe: "npipe"
+        case .tmpfs: "tmpfs"
+        case .volume: "volume"
+        case .other(let value): value
         }
     }
 }
@@ -101,6 +130,18 @@ extension Docker.Engine.Mount.VolumeOptions {
             self.name = name
             self.options = options
         }
+    }
+}
+
+extension Docker.Engine.Mount {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case bind
+        case cluster
+        case image
+        case npipe
+        case tmpfs
+        case volume
+        case other(String)
     }
 }
 

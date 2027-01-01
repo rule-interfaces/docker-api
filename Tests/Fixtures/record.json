@@ -312,6 +312,22 @@
       "shared": "shared",
       "slave": "slave"
     },
+    "Docker.Engine.Mount.TypeValue": {
+      "bind": "bind",
+      "cluster": "cluster",
+      "image": "image",
+      "npipe": "npipe",
+      "tmpfs": "tmpfs",
+      "volume": "volume"
+    },
+    "Docker.Engine.MountPoint.TypeValue": {
+      "bind": "bind",
+      "cluster": "cluster",
+      "image": "image",
+      "npipe": "npipe",
+      "tmpfs": "tmpfs",
+      "volume": "volume"
+    },
     "Docker.Engine.NodeSpec.Availability": {
       "active": "active",
       "drain": "drain",
@@ -650,8 +666,10 @@
     "Docker.Engine.Mount.BindOptions.Propagation",
     "Docker.Engine.Mount.ImageOptions",
     "Docker.Engine.Mount.TmpfsOptions",
+    "Docker.Engine.Mount.TypeValue",
     "Docker.Engine.Mount.VolumeOptions",
     "Docker.Engine.Mount.VolumeOptions.DriverConfig",
+    "Docker.Engine.MountPoint.TypeValue",
     "Docker.Engine.NodeSpec.Availability",
     "Docker.Engine.NodeSpec.Role",
     "Docker.Engine.NodeStatus.State",

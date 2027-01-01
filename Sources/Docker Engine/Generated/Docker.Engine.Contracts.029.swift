@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Docker_Engine_Types
 public import Form
 public import Form_Macros
@@ -16,7 +17,7 @@ extension DockerEngineContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func getStream(_ query: DockerEngineContracts.API.Events.Request.GetQuery) async throws(Docker.Engine.Failure) -> HTTP.Stream<Docker.Engine.EventMessage, Docker.Engine.Failure>
+            func getStream(_ query: DockerEngineContracts.API.Events.Request.GetQuery) async throws(Docker.Engine.Failure) -> Async.Sequence.Witness<Docker.Engine.EventMessage, Docker.Engine.Failure>
             func get(_ query: DockerEngineContracts.API.Events.Request.GetQuery) async throws(Docker.Engine.Failure) -> Docker.Engine.EventMessage
         }
     }

@@ -130,6 +130,7 @@ extension Docker.Engine {
         @Named("Containerd")
         public var containerd: Docker.Engine.ContainerdInfo?
 
+        @inline(never)
         public init(
             id: String? = nil,
             containers: Int64? = nil,

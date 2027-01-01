@@ -27,6 +27,7 @@ extension Docker.Engine {
         @Named("JobStatus")
         public var jobStatus: Docker.Engine.Service.JobStatus?
 
+        @inline(never)
         public init(
             id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,

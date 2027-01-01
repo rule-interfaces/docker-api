@@ -11,6 +11,7 @@
             Self.record("DockerEngineContracts.API.Containers.Create.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Containers.Create.Create.route) }
             Self.record("DockerEngineContracts.API.Containers.Top.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Containers.Top.Get.route) }
             Self.record("DockerEngineContracts.API.Containers.Logs.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Containers.Logs.Get.route) }
+            Self.record("DockerEngineContracts.API.Containers.Logs.Get.reply", expected: 1) { Benchmark.consume(DockerEngineContracts.API.Containers.Logs.Get.reply) }
             Self.record("DockerEngineContracts.API.Containers.Changes.List.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Containers.Changes.List.route) }
             Self.record("DockerEngineContracts.API.Containers.Export.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Containers.Export.Get.route) }
             Self.record("DockerEngineContracts.API.Containers.Stats.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Containers.Stats.Get.route) }
@@ -55,11 +56,11 @@
             Self.record("DockerEngineContracts.API.Commit.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Commit.Create.route) }
             Self.record("DockerEngineContracts.API.Events.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Events.Get.route) }
             Self.record("DockerEngineContracts.API.Events.GetStream.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Events.GetStream.route) }
-            Self.record("DockerEngineContracts.API.System.Df.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.System.Df.Get.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("DockerEngineContracts.API.System.Df.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.System.Df.Get.route) }
             Self.record("DockerEngineContracts.API.Exec.Json.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Exec.Json.Get.route) }
             Self.record("DockerEngineContracts.API.Exec.Start.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Exec.Start.route) }
             Self.record("DockerEngineContracts.API.Exec.Resize.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Exec.Resize.route) }
@@ -100,20 +101,22 @@
             Self.record("DockerEngineContracts.API.Swarm.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Swarm.Get.route) }
             Self.record("DockerEngineContracts.API.Services.Create.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Services.Create.Create.route) }
             Self.record("DockerEngineContracts.API.Services.Logs.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Services.Logs.Get.route) }
+            Self.record("DockerEngineContracts.API.Services.Logs.Get.reply", expected: 1) { Benchmark.consume(DockerEngineContracts.API.Services.Logs.Get.reply) }
             Self.record("DockerEngineContracts.API.Services.List.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Services.List.route) }
             Self.record("DockerEngineContracts.API.Services.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Services.Get.route) }
             Self.record("DockerEngineContracts.API.Services.Delete.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Services.Delete.route) }
             Self.record("DockerEngineContracts.API.Services.Update.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Services.Update.route) }
             Self.record("DockerEngineContracts.API.Tasks.Logs.Get.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Tasks.Logs.Get.route) }
+            Self.record("DockerEngineContracts.API.Tasks.Logs.Get.reply", expected: 1) { Benchmark.consume(DockerEngineContracts.API.Tasks.Logs.Get.reply) }
             Self.record("DockerEngineContracts.API.Tasks.List.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Tasks.List.route) }
             Self.record("DockerEngineContracts.API.Tasks.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Tasks.Get.route) }
-            Self.record("DockerEngineContracts.API.Secrets.Create.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.Create.Create.route) }
-            Self.record("DockerEngineContracts.API.Secrets.List.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.List.route) }
-            Self.record("DockerEngineContracts.API.Secrets.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.Get.route) }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("DockerEngineContracts.API.Secrets.Create.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.Create.Create.route) }
+            Self.record("DockerEngineContracts.API.Secrets.List.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.List.route) }
+            Self.record("DockerEngineContracts.API.Secrets.Get.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.Get.route) }
             Self.record("DockerEngineContracts.API.Secrets.Delete.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Secrets.Delete.route) }
             Self.record("DockerEngineContracts.API.Secrets.Update.route", expected: 3) { Benchmark.consume(DockerEngineContracts.API.Secrets.Update.route) }
             Self.record("DockerEngineContracts.API.Configs.Create.Create.route", expected: 2) { Benchmark.consume(DockerEngineContracts.API.Configs.Create.Create.route) }

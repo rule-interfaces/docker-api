@@ -65,7 +65,7 @@ extension DockerEngineContracts.API.Images.Create.Request {
 }
 
 extension DockerEngineContracts.API.Images.Create.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xRegistryAuth: String?
 
         public init(xRegistryAuth: String? = nil) {

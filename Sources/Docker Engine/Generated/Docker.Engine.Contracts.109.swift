@@ -14,8 +14,12 @@ extension Docker.Engine.Path.Volumes {
 extension Docker.Engine.Path.Volumes.Item {
     public func get() async throws(Docker.Engine.Failure) -> Docker.Engine.Volume { try await self.contract.volumes.get(name: self.name) }
 
-    public func replace(_ query: DockerEngineContracts.API.Volumes.Request.ReplaceQuery, _ request: DockerEngineContracts.API.Volumes.Request.Replace) async throws(Docker.Engine.Failure) {
-        try await self.contract.volumes.replace(name: self.name, query, request)
+    public func replace(version: Int64, spec: Docker.Engine.ClusterVolumeSpec? = nil) async throws(Docker.Engine.Failure) {
+        try await self.contract.volumes.replace(
+            name: self.name,
+            DockerEngineContracts.API.Volumes.Request.ReplaceQuery(version: version),
+            DockerEngineContracts.API.Volumes.Request.Replace(spec: spec)
+        )
     }
 
     public func delete(force: Bool? = nil) async throws(Docker.Engine.Failure) {

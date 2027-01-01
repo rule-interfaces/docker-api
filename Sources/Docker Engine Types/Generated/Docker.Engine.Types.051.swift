@@ -39,6 +39,7 @@ extension Docker.Engine {
         @Named("NetworksAttachments")
         public var networksAttachments: [Docker.Engine.NetworkAttachment]?
 
+        @inline(never)
         public init(
             id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,

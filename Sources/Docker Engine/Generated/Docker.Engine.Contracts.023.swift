@@ -127,7 +127,7 @@ extension DockerEngineContracts.API.Build.Request {
 }
 
 extension DockerEngineContracts.API.Build.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xRegistryConfig: String?
 
         public init(xRegistryConfig: String? = nil) {

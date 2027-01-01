@@ -55,7 +55,7 @@ extension DockerEngineContracts.API.Ping {
 }
 
 extension DockerEngineContracts.API.Ping.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var builderVersion: String?
         public var dockerExperimental: Bool?
@@ -82,7 +82,7 @@ extension DockerEngineContracts.API.Ping.Reply {
 }
 
 extension DockerEngineContracts.API.Ping.Reply {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var builderVersion: String?
         public var dockerExperimental: Bool?

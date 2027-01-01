@@ -6,7 +6,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct MountPoint: Hashable, Sendable, JSON.Coded {
         @Named("Type")
-        public var type: String?
+        public var type: Docker.Engine.MountPoint.TypeValue?
         @Named("Name")
         public var name: String?
         @Named("Source")
@@ -23,7 +23,7 @@ extension Docker.Engine {
         public var propagation: String?
 
         public init(
-            type: String? = nil,
+            type: Docker.Engine.MountPoint.TypeValue? = nil,
             name: String? = nil,
             source: String? = nil,
             destination: String? = nil,
@@ -41,5 +41,46 @@ extension Docker.Engine {
             self.rw = rw
             self.propagation = propagation
         }
+    }
+}
+
+extension Docker.Engine.MountPoint.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "bind": .bind
+            case "cluster": .cluster
+            case "image": .image
+            case "npipe": .npipe
+            case "tmpfs": .tmpfs
+            case "volume": .volume
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .bind: "bind"
+        case .cluster: "cluster"
+        case .image: "image"
+        case .npipe: "npipe"
+        case .tmpfs: "tmpfs"
+        case .volume: "volume"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Docker.Engine.MountPoint {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case bind
+        case cluster
+        case image
+        case npipe
+        case tmpfs
+        case volume
+        case other(String)
     }
 }

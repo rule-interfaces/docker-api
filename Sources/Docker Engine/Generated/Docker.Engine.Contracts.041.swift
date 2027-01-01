@@ -55,7 +55,7 @@ extension DockerEngineContracts.API.Plugins.Pull.Request {
 }
 
 extension DockerEngineContracts.API.Plugins.Pull.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xRegistryAuth: String?
 
         public init(xRegistryAuth: String? = nil) {

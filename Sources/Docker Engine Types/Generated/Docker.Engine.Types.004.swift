@@ -74,7 +74,7 @@ extension Docker.Engine {
         @Named("NetworkMode")
         public var networkMode: String?
         @Named("PortBindings")
-        public var portBindings: [String: [Docker.Engine.PortBinding]]?
+        public var portBindings: [String: [Docker.Engine.PortBinding]?]?
         @Named("RestartPolicy")
         public var restartPolicy: Docker.Engine.RestartPolicy?
         @Named("AutoRemove")
@@ -146,6 +146,7 @@ extension Docker.Engine {
         @Named("ReadonlyPaths")
         public var readonlyPaths: [String]?
 
+        @inline(never)
         public init(
             cpuShares: Int64? = nil,
             memory: Int64? = nil,
@@ -181,7 +182,7 @@ extension Docker.Engine {
             containerIdFile: String? = nil,
             logConfig: Docker.Engine.HostConfig.LogConfig? = nil,
             networkMode: String? = nil,
-            portBindings: [String: [Docker.Engine.PortBinding]]? = nil,
+            portBindings: [String: [Docker.Engine.PortBinding]?]? = nil,
             restartPolicy: Docker.Engine.RestartPolicy? = nil,
             autoRemove: Bool? = nil,
             volumeDriver: String? = nil,

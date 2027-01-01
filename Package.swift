@@ -18,9 +18,10 @@ let package = Package(
     ],
     traits: [
         .trait(name: "Release", description: "Docker Release: the registry and engine contracts of release's server release, answered by Docker on this machine"),
-        .trait(name: "Generator", description: "Docker Generator: writes Sources/Docker.Engine/Generated from the pinned description"),
+        .trait(name: "Generator", description: "Docker Generator: writes Sources/Docker Engine/Generated from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/process", branch: "main", traits: ["Interface"]),
@@ -100,6 +101,7 @@ let package = Package(
                 .target(name: "Docker"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
@@ -113,8 +115,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "HTTP Router Stream", package: "http-router"),
-            ],
-            path: "Sources/Docker.Engine"
+            ]
         ),
         .executableTarget(
             name: "Docker Generator",

@@ -45,6 +45,7 @@ extension Docker.Engine {
         @Named("Metadata")
         public var metadata: Docker.Engine.ImageInspect.Metadata?
 
+        @inline(never)
         public init(
             id: String? = nil,
             descriptor: Docker.Engine.OCIDescriptor? = nil,

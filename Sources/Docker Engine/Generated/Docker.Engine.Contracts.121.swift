@@ -16,7 +16,17 @@ extension Docker.Engine.Path.Nodes.Item {
 
     public func delete(force: Bool? = nil) async throws(Docker.Engine.Failure) { try await self.contract.nodes.delete(id: self.id, DockerEngineContracts.API.Nodes.Request.DeleteQuery(force: force)) }
 
-    public func update(_ query: DockerEngineContracts.API.Nodes.Request.UpdateQuery, _ request: DockerEngineContracts.API.Nodes.Request.Update) async throws(Docker.Engine.Failure) {
-        try await self.contract.nodes.update(id: self.id, query, request)
+    public func update(
+        version: Int64,
+        name: String? = nil,
+        labels: [String: String]? = nil,
+        role: DockerEngineContracts.API.Nodes.Request.Update.Role? = nil,
+        availability: DockerEngineContracts.API.Nodes.Request.Update.Availability? = nil
+    ) async throws(Docker.Engine.Failure) {
+        try await self.contract.nodes.update(
+            id: self.id,
+            DockerEngineContracts.API.Nodes.Request.UpdateQuery(version: version),
+            DockerEngineContracts.API.Nodes.Request.Update(name: name, labels: labels, role: role, availability: availability)
+        )
     }
 }
