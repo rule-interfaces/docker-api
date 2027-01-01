@@ -41,13 +41,11 @@ extension Docker.Engine.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
         do throws(JSON.Error) {
-            try Docker.Engine.Failure.Explanation.coder.serialize(Docker.Engine.Failure.Explanation(message: reason), into: &text)
+            buffer.content = try Docker.Engine.Failure.Explanation.coder.serialize(Docker.Engine.Failure.Explanation(message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
     }
 }
 
