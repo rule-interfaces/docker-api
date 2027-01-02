@@ -508,7 +508,7 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 
 ### Docker_Engine_Types
 
-- `269` (generated declarations)
+- `271` (generated declarations)
 
 ## Operations
 
