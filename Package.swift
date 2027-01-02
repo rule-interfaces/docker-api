@@ -15,6 +15,8 @@ let package = Package(
         .library(name: "Docker", targets: ["Docker"]),
         .library(name: "Docker Release", targets: ["Docker Release"]),
         .library(name: "Docker Engine", targets: ["Docker Engine"]),
+        .library(name: "Docker Test Support", targets: ["Docker Test Support"]),
+        .library(name: "Docker Engine Test Support", targets: ["Docker Engine Test Support"]),
     ],
     traits: [
         .trait(name: "Release", description: "Docker Release: the registry and engine contracts of release's server release, answered by Docker on this machine"),
@@ -117,6 +119,18 @@ let package = Package(
                 .product(name: "HTTP Router Stream", package: "http-router"),
             ]
         ),
+        .target(
+            name: "Docker Test Support",
+            dependencies: [
+                .target(name: "Docker")
+            ]
+        ),
+        .target(
+            name: "Docker Engine Test Support",
+            dependencies: [
+                .target(name: "Docker Engine")
+            ]
+        ),
         .executableTarget(
             name: "Docker Generator",
             dependencies: [
@@ -148,6 +162,20 @@ let package = Package(
                 .target(name: "Docker"),
                 .target(name: "Docker Release"),
                 .product(name: "Release Server", package: "release", condition: .when(traits: ["Release"])),
+            ]
+        ),
+        .testTarget(
+            name: "Docker Test Support Tests",
+            dependencies: [
+                .target(name: "Docker"),
+                .target(name: "Docker Test Support"),
+            ]
+        ),
+        .testTarget(
+            name: "Docker Engine Test Support Tests",
+            dependencies: [
+                .target(name: "Docker Engine"),
+                .target(name: "Docker Engine Test Support"),
             ]
         ),
     ],
