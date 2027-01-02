@@ -28,13 +28,13 @@ struct `Docker.Engine.API Tests` {
 
         #expect(request.method == .post)
         #expect(request.target.reference == "/v1.56/networks/create")
-        #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"Name":"check"}"#)
+        #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"Name":"check"}"#)
     }
 
     @Test(.hang)
     func `a refusal is the status and the message the daemon answered`() async {
         let docker = Docker.Engine.API(sending: { _ in
-            HTTP.Router.Response(status: .notFound, content: #"{"message":"no such container"}"#.utf8.map { Byte(bitPattern: $0) })
+            HTTP.Router.Response(status: .notFound, content: [Byte](utf8: #"{"message":"no such container"}"#))
         })
 
         await #expect(throws: Docker.Engine.Failure.refused(.notFound, reason: "no such container")) { _ = try await docker.ping.get() }
@@ -63,7 +63,7 @@ struct `Docker.Engine.API Tests` {
         try Docker.Engine.Failure.refusal.serialize(.refused(.notFound, reason: "no such container"), into: &response)
 
         #expect(response.status == .notFound)
-        #expect(Swift::String(decoding: (response.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"message":"no such container"}"#)
+        #expect(Swift::String(decoding: response.content ?? [], as: UTF8.self) == #"{"message":"no such container"}"#)
     }
 
     @Test
